@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TelemetryReading {
+  id               BigInt   @id @default(autoincrement())
+  capturedAt       DateTime @default(now())
+  sourceReceivedAt DateTime
+  temp             Float?
+  hum              Float?
+  bpm              Float?
+  lat              Float?
+  lon              Float?
+  ax               Float?
+  ay               Float?
+  az               Float?
+  rawPayload       String
+
+  @@index([capturedAt])
+  @@map("telemetry_readings")
+}
